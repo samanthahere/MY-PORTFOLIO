@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ff2f7e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;500;600;700&family=Fira+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
   :root{
@@ -33,8 +33,8 @@
     --header-bg:rgba(8,7,12,.7);
     --portrait-overlay:rgba(8,7,12,.85);
     --dot-grid:rgba(255,47,126,0.14);
-    --mono:'JetBrains Mono', monospace;
-    --sans:'Inter', sans-serif;
+    --mono:'Fira Mono', ui-monospace, Menlo, Consolas, monospace;
+    --sans:'Fira Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
     --disp:'Unbounded', sans-serif;
     --max:1120px;
     --radius:14px;
@@ -443,7 +443,7 @@
   }
 
   /* ---------- professional refinement layer ---------- */
-  :root{--disp:'Inter', sans-serif;--radius:12px;}
+  :root{--disp:'Fira Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;--radius:12px;}
   body{background-image:none;}
   .skip-link{position:absolute;left:12px;top:-60px;z-index:2000;background:var(--pink);color:#0a0a0a;padding:10px 16px;border-radius:8px;font-weight:600;transition:top .2s ease;}
   .skip-link:focus{top:12px;}
@@ -600,6 +600,31 @@
     .hero-actions{flex-direction:column;align-items:stretch;margin-bottom:26px;}
     .hero-actions .btn{justify-content:center;}
   }
+
+  /* competition project card */
+  .tp-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:8px;}
+  .tp-title-row h3{margin-bottom:0;flex:1 1 320px;}
+  .status-pill{display:inline-flex;align-items:center;gap:8px;font-size:.75rem;font-weight:600;padding:6px 12px;border-radius:999px;
+    color:#34d399;background:rgba(52,211,153,.12);border:1px solid rgba(52,211,153,.4);white-space:nowrap;}
+  .status-pill::before{content:"";width:7px;height:7px;border-radius:50%;background:#34d399;}
+  :root[data-theme="light"] .status-pill{color:#0b7a53;}
+  .tp-lead{color:var(--text-dim);font-size:.96rem;margin:0 0 22px;max-width:75ch;}
+  .tp-note{color:var(--text-faint);font-size:.82rem;margin:0 0 20px;}
+
+  /* ---------- typography: Fira Sans (headings + body) ---------- */
+  body{line-height:1.65;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;}
+  h1.name{font-weight:700;letter-spacing:-.02em;line-height:1.08;}
+  h2.section-title{font-weight:700;letter-spacing:-.015em;}
+  .edu-inst,.tp-head h3,.project-card h3,.hw-body h3,.cert-card h3,.subsection-title,.portrait-badge strong,.contact-info h2{font-weight:600;letter-spacing:-.005em;}
+  .logo{font-weight:600;letter-spacing:0;}
+  .logo .mark,.form-status::before{font-weight:700;}
+  .hero-title{font-weight:500;}
+  .nav-links a,.btn,.link-btn{font-weight:500;}
+  .btn-primary,.nav-links a.nav-cta,.link-btn.primary{font-weight:600;}
+  .section-tag,.tp-field .tp-label,.cat,.fact-row span:first-child,.form-group label,.cc-label{font-weight:600;}
+
+  /* the hero grid is a flex child: make it fill the container so it lines up with the navbar at every font */
+  .hero > .hero-grid{width:100%;}
 </style>
 </head>
 <body>
@@ -741,6 +766,51 @@
         <div class="project-links">
           <a href="#" class="link-btn"><i class="fa-brands fa-github"></i> [Add GitHub / code link]</a>
           <a href="#" class="link-btn"><i class="fa-solid fa-file-lines"></i> [Add thesis / paper link]</a>
+        </div>
+      </div>
+
+      <h3 class="subsection-title reveal">Competition Project</h3>
+      <div class="thesis-project-card reveal">
+        <div class="tp-head">
+          <div class="tp-title-row">
+            <h3>Hridayu (হৃদায়ু): AI-Assisted Cardiac Screening &amp; Specialist Referral</h3>
+            <span class="status-pill">Prototype live</span>
+          </div>
+          <p>Aethermind 2026 · National Innovation Challenge · Medical &amp; Healthcare · UN SDG 3.4 · Team project (4 members, BRAC University)</p>
+        </div>
+        <p class="tp-lead">A web platform concept that helps clinics screen cardiac MRI scans with AI and refer the right patients to a cardiologist quickly, so that care does not depend on a trip to Dhaka.</p>
+        <div class="tp-grid">
+          <div class="tp-field">
+            <span class="tp-label">Problem</span>
+            <p>Heart disease is the leading cause of death in Bangladesh, yet cardiac care is concentrated in Dhaka (about 5.7 cardiologists per million people). A district clinic can scan a patient but often cannot get the result read in time.</p>
+          </div>
+          <div class="tp-field">
+            <span class="tp-label">How it works</span>
+            <p>Upload a cardiac MRI series, get an AI screening result (Normal / Sick with a confidence score), see a Grad-CAM heatmap and Red / Amber / Green triage, then a partner cardiologist confirms Red and Amber cases. The patient receives a bilingual report. The AI assists and the doctor decides.</p>
+          </div>
+          <div class="tp-field">
+            <span class="tp-label">Research basis</span>
+            <p>Builds on our 2026 B.Sc. thesis: EfficientNetB0 with a temporal head (BiLSTM, BiGRU or attention) on 2,879 cardiac MRI series. Best test accuracy 84.13%, best sensitivity 90.68%, best ROC-AUC 0.933, from different model heads, so it is designed as a screening aid.</p>
+          </div>
+          <div class="tp-field">
+            <span class="tp-label">Technologies</span>
+            <p>Live prototype: React, deployed on Vercel. Planned for the build phase: Python, TensorFlow / Keras, REST API, PostgreSQL.</p>
+          </div>
+          <div class="tp-field">
+            <span class="tp-label">Current status</span>
+            <p>The frontend prototype is live with synthetic data: a clinic upload workspace, a cardiologist queue and an English and Bangla patient report. No AI model is running yet. The backend, database and AI service are planned for the competition build phase (Dec 11 to 20, 2026).</p>
+          </div>
+          <div class="tp-field">
+            <span class="tp-label">Impact goal</span>
+            <p>Get Red cases in front of a cardiologist within 24 hours, supporting SDG Target 3.4: reducing premature deaths from non-communicable diseases by one third by 2030.</p>
+          </div>
+        </div>
+        <p class="tp-note">Competition prototype and screening-support concept. Not a medical device and not for clinical decisions.</p>
+        <div class="project-links">
+          <a href="https://hridayu.vercel.app/" target="_blank" rel="noopener" class="link-btn primary"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Prototype</a>
+          <a href="https://github.com/hrithik220/hridayu" target="_blank" rel="noopener" class="link-btn"><i class="fa-brands fa-github"></i> Code</a>
+          <a href="https://drive.google.com/file/d/1zJwenGpl7gmeT-xQBJaH1ojJ2jQUf87Y/view?usp=sharing" target="_blank" rel="noopener" class="link-btn"><i class="fa-solid fa-file-pdf"></i> Pitch Deck</a>
+          <a href="https://youtu.be/x6d4YYiXBzk" target="_blank" rel="noopener" class="link-btn"><i class="fa-brands fa-youtube"></i> Video Pitch</a>
         </div>
       </div>
 
